@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense & Budget Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>💰 Expense Tracker</h1>
+
+    <!-- Balance Overview -->
+    <div class="balance-card">
+      <p>Your Balance</p>
+      <h2 id="balance">₹0.00</h2>
+    </div>
+
+    <!-- Income vs Expense Summary -->
+    <div class="summary-box">
+      <div class="summary-item">
+        <span>Income</span>
+        <p id="total-income" class="plus">+₹0.00</p>
+      </div>
+      <div class="divider"></div>
+      <div class="summary-item">
+        <span>Expense</span>
+        <p id="total-expense" class="minus">-₹0.00</p>
+      </div>
+    </div>
+
+    <!-- Add Transaction Form -->
+    <h3>Add New Transaction</h3>
+    <form id="transaction-form">
+      <input type="text" id="title" placeholder="Description (e.g., Mess Fee, Books)" required />
+      <input type="number" id="amount" placeholder="Amount in ₹" step="0.01" required />
+      <select id="type">
+        <option value="expense">Expense (-)</option>
+        <option value="income">Income (+)</option>
+      </select>
+      <button type="submit">Add Transaction</button>
+    </form>
+
+    <!-- Transaction History -->
+    <div class="history-header">
+      <h3>History</h3>
+      <button id="clear-btn" class="clear-btn">Clear All</button>
+    </div>
+    <ul id="transaction-list"></ul>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
