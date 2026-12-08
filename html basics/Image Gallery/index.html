@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Products</title>
+  
+  <!-- React & Babel CDN (Required to run JSX in Live Server) -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Link to your existing App.css -->
+  <link rel="stylesheet" href="App.css" />
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const productsData = [
+      {
+        id: 1,
+        title: "Laptop",
+        description: "A laptop for study, work and entertainment.",
+        image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80",
+      },
+      {
+        id: 2,
+        title: "Headphones",
+        description: "Enjoy music with comfortable headphones.",
+        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80",
+      },
+      {
+        id: 3,
+        title: "Smartphone",
+        description: "A smartphone for communication and daily use.",
+        image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80",
+      },
+    ];
+
+    function ProductCard({ title, description, image }) {
+      return (
+        <div className="product-card">
+          <img src={image} alt={title} className="product-image" />
+          <h2 className="product-title">{title}</h2>
+          <p className="product-description">{description}</p>
+        </div>
+      );
+    }
+
+    function App() {
+      return (
+        <section className="products-section">
+          <h1 className="section-title">Our Products</h1>
+          <div className="products-grid">
+            {productsData.map((product) => (
+              <ProductCard
+                key={product.id}
+                title={product.title}
+                description={product.description}
+                image={product.image}
+              />
+            ))}
+          </div>
+        </section>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>
