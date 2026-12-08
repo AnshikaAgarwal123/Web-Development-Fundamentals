@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HabitPulse — Daily Habit & Consistency Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div>
+        <h1>HabitPulse</h1>
+        <p class="subtitle">Build daily consistency, one block at a time</p>
+      </div>
+      <div class="header-actions">
+        <button id="seed-data-btn" class="secondary-btn">Load Sample Data</button>
+        <button id="clear-data-btn" class="danger-outline-btn">Reset All</button>
+      </div>
+    </header>
+
+    <!-- Consistency Heatmap Section -->
+    <section class="card heatmap-section">
+      <div class="section-header">
+        <h2>Consistency Activity (Last 16 Weeks)</h2>
+        <div class="heatmap-legend">
+          <span>Less</span>
+          <span class="legend-box level-0"></span>
+          <span class="legend-box level-1"></span>
+          <span class="legend-box level-2"></span>
+          <span class="legend-box level-3"></span>
+          <span class="legend-box level-4"></span>
+          <span>More</span>
+        </div>
+      </div>
+
+      <div class="heatmap-wrapper">
+        <div id="heatmap-grid" class="heatmap-grid">
+          <!-- 112 day cells injected via JS -->
+        </div>
+      </div>
+      <p id="heatmap-tooltip" class="heatmap-status">Hover over any square to inspect daily progress</p>
+    </section>
+
+    <!-- Daily Check-in & Habit List -->
+    <section class="card habits-section">
+      <div class="date-nav">
+        <button id="prev-day-btn" class="icon-btn" title="Previous Day">&#8592;</button>
+        <div class="selected-date-display">
+          <h2 id="selected-date-label">Today</h2>
+          <span id="daily-summary" class="daily-summary">0 / 0 completed</span>
+        </div>
+        <button id="next-day-btn" class="icon-btn" title="Next Day" disabled>&#8594;</button>
+      </div>
+
+      <form id="habit-form" class="habit-form">
+        <input
+          type="text"
+          id="habit-input"
+          placeholder="Add a new daily habit (e.g., Solve 2 DSA problems)..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="primary-btn">Add Habit</button>
+      </form>
+
+      <ul id="habit-list" class="habit-list">
+        <!-- Habits injected dynamically via JS -->
+      </ul>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
